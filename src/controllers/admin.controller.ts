@@ -1,5 +1,6 @@
 import { T } from '../libs/types/common';
 import { Router, Request, Response } from 'express';
+import AdminService from '../models/Admin.service';
 
 const adminController: T = {};
 
