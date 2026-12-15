@@ -1,12 +1,13 @@
 import cors from 'cors';
 import express from 'express';
 import path from 'path';
+import routerAdmin from './router-admin';
+import routerUser from './router-user';
 
 // 1 - Kirish
 const app = express();
 // console.log("dirname", __dirname)
 app.use(express.static(path.join(__dirname, 'public')));
-app.use('/uploads', express.static('./uploads'));
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 app.use(
@@ -16,4 +17,11 @@ app.use(
 	}),
 );
 
+// 2 - Sessions
 export default app;
+
+// 3- Views
+
+// 4 - Routers
+app.use('/admin', routerAdmin);
+app.use('/', routerUser);
