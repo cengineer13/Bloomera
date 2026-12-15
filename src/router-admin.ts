@@ -1,8 +1,19 @@
-import { Router } from 'express';
-import adminController from './controllers/admin.controller';
+import { Router } from 'express'
+import adminController from './controllers/admin.controller'
 
-const routerAdmin = Router();
+const routerAdmin = Router()
 
-routerAdmin.get('/', adminController.goHome);
+/** Store */
+routerAdmin.get('/', adminController.goHome)
+routerAdmin
+    .get('/login', adminController.getLogin)
+    .post('/login', adminController.processLogin)
 
-export default routerAdmin;
+routerAdmin
+    .get('/signup', adminController.getSignup)
+    .post('/signup', adminController.processSignup)
+
+/** Products */
+
+/** Users */
+export default routerAdmin
