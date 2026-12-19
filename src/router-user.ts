@@ -7,14 +7,14 @@ import makeUploader from './libs/utils/uploader';
 const routerUser = Router();
 
 // /** Member API*/
-// routerUser.get('/member/restaurant', memberController.getRestaurant);
-// routerUser.post('/member/login', memberController.login);
-// routerUser.post('/member/signup', memberController.signup);
+routerUser.post('/member/login', memberController.login);
+routerUser.post('/member/signup', memberController.signup);
 // routerUser.post(
 // 	'/member/logout',
 // 	memberController.verifyAuth,
 // 	memberController.logout,
 // );
+// routerUser.get('/member/restaurant', memberController.getRestaurant);
 
 // routerUser.get(
 // 	'/member/detail',

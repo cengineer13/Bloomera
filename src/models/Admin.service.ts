@@ -3,7 +3,6 @@ import Errors, { HttpCode, Message } from '../libs/errors';
 import { LoginInput, Member, MemberInput } from '../libs/types/member';
 import MemberModel from '../schema/Member.model';
 import * as bcrypt from 'bcryptjs';
-import { shapeIntoMongooseObjectId } from '../libs/config';
 
 class AdminService {
 	private readonly memberModel; //DB ni ozgartirmaslik uchun
@@ -12,10 +11,10 @@ class AdminService {
 		this.memberModel = MemberModel;
 	}
 	/** SSR */
-	/** BOUTIQUE user royxatdan otish */
+	/** STORE admin royxatdan otish */
 	public async processSignup(input: MemberInput): Promise<Member> {
 		const exist = await this.memberModel
-			.findOne({ memberType: MemberType.BOUTIQUE })
+			.findOne({ memberType: MemberType.STORE })
 			.exec();
 		if (exist) throw new Errors(HttpCode.BAD_REQUEST, Message.CREATE_FAILED);
 

@@ -1,11 +1,11 @@
 export enum MemberType {
-    USER = 'USER',
-    ADMIN = 'ADMIN',
-    BOUTIQUE = 'BOUTIQUE',
+	USER = 'USER',
+	ADMIN = 'ADMIN',
+	STORE = 'STORE',
 }
 
 export enum MemberStatus {
-    ACTIVE = 'ACTIVE',
-    BLOCK = 'BLOCK',
-    DELETE = 'DELETE',
+	ACTIVE = 'ACTIVE',
+	BLOCK = 'BLOCK',
+	DELETE = 'DELETE',
 }

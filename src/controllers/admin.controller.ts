@@ -36,7 +36,7 @@ adminController.processSignup = async (req: AdminRequests, res: Response) => {
 		//Yangi member hosil qilish
 		const newMember: MemberInput = req.body;
 		newMember.memberImage = file?.path.replace(/\\/g, '/');
-		newMember.memberType = MemberType.BOUTIQUE;
+		newMember.memberType = MemberType.STORE;
 		console.log('file:', file);
 
 		const result = await adminService.processSignup(newMember);
@@ -78,8 +78,7 @@ adminController.processLogin = async (req: AdminRequests, res: Response) => {
 		// Sessions - part
 		req.session.member = result;
 		req.session.save(function () {
-			// res.redirect('/admin/product/all');
-			res.send(result);
+			res.redirect('/admin/product/all');
 		});
 	} catch (err) {
 		console.log('Error on Process Login:', err);
