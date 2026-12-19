@@ -1,0 +1,271 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #07100b;
+  font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #f7f3e9;
+  overflow-x: hidden;
+}
+
+/* ── Asosiy Konteyner (Emerald Velvet & Botanical Gold) ── */
+.home-container {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 50% 15%, rgba(212, 175, 55, 0.14) 0%, transparent 48%),
+    radial-gradient(ellipse at 20% 55%, rgba(30, 62, 42, 0.65) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 75%, rgba(92, 69, 24, 0.25) 0%, transparent 52%),
+    linear-gradient(180deg, #070e0a 0%, #0e1a13 55%, #070c09 100%);
+  overflow: hidden;
+}
+
+/* ── Orqa fondagi Gullar Do'koni Dizayn & Animatsiya Qatlami ── */
+.animation-frame {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 110px 32px 56px;
+}
+
+#bloomeraFloralCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ── Navigatsiya Menyu Qismi (Burak uslubidagi glassmorphic bar) ── */
+.navigation-menu {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 10;
+  padding: 24px 40px;
+  background: linear-gradient(180deg, rgba(8, 14, 10, 0.85) 0%, rgba(8, 14, 10, 0) 100%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.navigation-menu .nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+}
+
+.navigation-menu .nav-item {
+  list-style: none;
+}
+
+.navigation-menu .nav-link {
+  font-size: 15px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #dcd4c6 !important;
+  padding: 8px 18px !important;
+  border-radius: 30px;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.navigation-menu .nav-link:hover {
+  color: #fce7a2 !important;
+  background: rgba(212, 175, 55, 0.14);
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.22);
+}
+
+.navigation-menu .nav-link.active {
+  color: #ffffff !important;
+  background: linear-gradient(135deg, rgba(168, 123, 50, 0.72), rgba(107, 76, 28, 0.6));
+  border: 1px solid rgba(252, 231, 162, 0.45);
+}
+
+.navigation-menu .nav-item:last-child .nav-link[href="/admin/logout"]:hover {
+  color: #ff8a8a !important;
+  background: rgba(255, 107, 107, 0.14);
+  box-shadow: 0 0 15px rgba(255, 107, 107, 0.2);
+}
+
+/* ── Bloomera Gullar Do'koni Markaziy Kompozitsiyasi ── */
+.floral-hero {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1120px;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 44px;
+}
+
+.floral-badge {
+  display: inline-block;
+  padding: 7px 16px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: #fce7a2;
+  background: rgba(212, 175, 55, 0.14);
+  border: 1px solid rgba(252, 231, 162, 0.34);
+  margin-bottom: 18px;
+}
+
+.floral-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(3rem, 5.4vw, 4.7rem);
+  font-weight: 700;
+  line-height: 1.02;
+  color: #faf4e6;
+  text-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.floral-subtitle-script {
+  display: block;
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.9rem, 3.2vw, 2.8rem);
+  margin-top: 6px;
+  background: linear-gradient(120deg, #fff4d2 10%, #d4af37 55%, #b3832e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.floral-divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 320px;
+  margin: 22px 0;
+}
+
+.floral-divider span {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(212, 175, 55, 0.65), rgba(212, 175, 55, 0.08));
+}
+
+.floral-divider span:last-child {
+  background: linear-gradient(90deg, rgba(212, 175, 55, 0.08), rgba(212, 175, 55, 0.65));
+}
+
+.floral-divider i {
+  font-style: normal;
+  color: #fce7a2;
+  font-size: 14px;
+}
+
+.floral-desc {
+  max-width: 520px;
+  font-size: 15.5px;
+  line-height: 1.75;
+  color: rgba(247, 243, 233, 0.78);
+  margin-bottom: 26px;
+}
+
+.floral-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.botanical-pill {
+  padding: 8px 15px;
+  border-radius: 999px;
+  background: rgba(18, 30, 22, 0.66);
+  border: 1px solid rgba(229, 197, 106, 0.25);
+  color: #f3ead7;
+  font-size: 13px;
+  font-weight: 500;
+  backdrop-filter: blur(10px);
+}
+
+.floral-art-card {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  justify-self: center;
+  padding: 24px;
+  border-radius: 28px;
+  background: linear-gradient(155deg, rgba(24, 39, 28, 0.74), rgba(10, 16, 12, 0.82));
+  border: 1px solid rgba(229, 197, 106, 0.26);
+  box-shadow: 0 28px 65px rgba(0, 0, 0, 0.58);
+  backdrop-filter: blur(16px);
+  animation: gentleFloat 6s ease-in-out infinite;
+}
+
+.floral-glow {
+  position: absolute;
+  inset: 14%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.22) 0%, transparent 70%);
+  filter: blur(22px);
+  pointer-events: none;
+}
+
+.floral-svg {
+  position: relative;
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* ── Moslashuvchanlik (Responsive) ── */
+@media (max-width: 920px) {
+  .floral-hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 32px;
+  }
+
+  .floral-divider,
+  .floral-desc {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .floral-pills {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .navigation-menu {
+    padding: 15px 10px;
+  }
+
+  .navigation-menu .nav-link {
+    font-size: 13px;
+    padding: 6px 12px !important;
+    letter-spacing: 1px;
+  }
+
+  .animation-frame {
+    padding: 96px 18px 40px;
+  }
+}

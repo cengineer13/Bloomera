@@ -6,9 +6,10 @@ const adminController: T = {}
 
 adminController.goHome = (req: Request, res: Response) => {
     try {
-        res.send('Home Page')
+        console.log('goHome')
+        res.render('home')
     } catch (err) {
-        console.log('Error, goHome:', err)
+        console.log('Error on goHome:', err)
     }
 }
 
