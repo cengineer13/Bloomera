@@ -1,3 +1,5 @@
 import { T } from '../libs/types/common';
 
-const userController: T = {};
+const memberController: T = {};
+
+export default memberController;
