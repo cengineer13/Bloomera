@@ -69,10 +69,24 @@ productController.updateChosenProduct = async (req: Request, res: Response) => {
 
 		if (data.productQuantity === ('' as any)) delete data.productQuantity;
 
-		// Yangi rasmlar yuborilgan bo'lsa, yo'llarini biriktirish
-		const files = req.files as Express.Multer.File[];
-		if (files && files.length > 0) {
-			data.productImages = files.map((ele) => ele.path.replace(/\\/g, '/'));
+		// 1. Formadan kelgan (o'chirilmay qolgan) eski rasmlar ro'yxati
+		let finalImages: string[] | undefined = undefined;
+		if (typeof req.body.existingImages === 'string') {
+			try {
+				finalImages = JSON.parse(req.body.existingImages);
+			} catch {
+				finalImages = [];
+			}
+			delete (data as any).existingImages;
+		}
+
+		// 2. Yangi yuklangan rasmlar
+		const files = (req.files as Express.Multer.File[]) || [];
+		const newImages = files.map((ele) => ele.path.replace(/\\/g, '/'));
+
+		// 3. Agar forma orqali existingImages kelgan bo'lsa yoki yangi rasm yuklangan bo'lsa:
+		if (finalImages !== undefined || newImages.length > 0) {
+			data.productImages = [...(finalImages || []), ...newImages];
 		}
 
 		const result = await productService.updateChosenProduct(id, data);

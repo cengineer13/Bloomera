@@ -64,10 +64,15 @@
                         <option value="DELETE" <%= value.productStatus === 'DELETE' ? 'selected' : '' %>>DELETE</option>
                       </select>
                     </td>
-                    <td>
+<td>
+                      <%
+                        const normalizedImages = (value.productImages || []).map((img) =>
+                          img.startsWith('/') ? img : '/' + img
+                        );
+                      %>
                       <button
                         type="button"
-                        class="btn btn-sm btn-warning edit-product-btn"
+                        class="edit-product-btn"
                         data-id="<%= value._id %>"
                         data-name="<%= value.productName %>"
                         data-collection="<%= value.productCollection %>"
@@ -76,7 +81,7 @@
                         data-price="<%= value.productPrice %>"
                         data-left="<%= value.productLeftCount %>"
                         data-desc="<%= value.productDesc || '' %>"
-                        data-image="<%= firstImage %>"
+                        data-images='<%= JSON.stringify(normalizedImages) %>'
                       >
                         Edit
                       </button>
@@ -157,34 +162,34 @@
               <textarea name="productDesc" class="product-desc" placeholder="Flowers, ribbon, gift notes..."></textarea>
             </div>
 
-            <div class="img-frame">
+<div class="img-frame">
               <label>Product Images</label>
+              <input type="hidden" name="existingImages" id="existing-images" value="" />
+
               <div class="media-frame">
-                <div class="upload-img-box">
-                  <img src="/img/upload.svg" class="1" id="image-section-1" />
-                  <input type="file" id="file" name="productImages" class="image-one" required
-                    onchange="previewFileHandler(this, 1)" />
-                </div>
-                <div class="upload-img-box">
-                  <img src="/img/upload.svg" class="2" id="image-section-2" />
-                  <input type="file" id="file" name="productImages" class="image-two"
-                    onchange="previewFileHandler(this, 2)" />
-                </div>
-                <div class="upload-img-box">
-                  <img src="/img/upload.svg" class="3" id="image-section-3" />
-                  <input type="file" id="file" name="productImages" class="image-three"
-                    onchange="previewFileHandler(this, 3)" />
-                </div>
-                <div class="upload-img-box">
-                  <img src="/img/upload.svg" class="4" id="image-section-4" />
-                  <input type="file" id="file" name="productImages" class="image-four"
-                    onchange="previewFileHandler(this, 4)" />
-                </div>
-                <div class="upload-img-box">
-                  <img src="/img/upload.svg" class="5" id="image-section-5" />
-                  <input type="file" id="file" name="productImages" class="image-five"
-                    onchange="previewFileHandler(this, 5)" />
-                </div>
+                <% for (let i = 1; i <= 5; i++) {
+                  const classes = ['image-one', 'image-two', 'image-three', 'image-four', 'image-five'];
+                %>
+                  <div class="upload-img-box" style="position: relative;">
+                    <button
+                      type="button"
+                      class="delete-img-btn"
+                      data-order="<%= i %>"
+                      style="display: none; position: absolute; top: 6px; right: 6px; z-index: 10; background: #a94f65; color: #fff; border: none; border-radius: 50%; width: 24px; height: 24px; font-size: 14px; line-height: 1; cursor: pointer;"
+                      title="Delete image"
+                    >
+                      &times;
+                    </button>
+                    <img src="/img/upload.svg" class="<%= i %>" id="image-section-<%= i %>" />
+                    <input
+                      type="file"
+                      name="productImages"
+                      class="<%= classes[i - 1] %>"
+                      <%= i === 1 ? 'required' : '' %>
+                      onchange="previewFileHandler(this, <%= i %>)"
+                    />
+                  </div>
+                <% } %>
               </div>
             </div>
 
