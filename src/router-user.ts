@@ -9,11 +9,11 @@ const routerUser = Router();
 // /** Member API*/
 routerUser.post('/member/login', memberController.login);
 routerUser.post('/member/signup', memberController.signup);
-// routerUser.post(
-// 	'/member/logout',
-// 	memberController.verifyAuth,
-// 	memberController.logout,
-// );
+routerUser.post(
+	'/member/logout',
+	memberController.verifyAuth,
+	memberController.logout,
+);
 // routerUser.get('/member/restaurant', memberController.getRestaurant);
 
 // routerUser.get(

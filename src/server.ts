@@ -11,7 +11,7 @@ mongoose
 		const PORT = process.env.PORT ?? 3000;
 		app.listen(PORT, function () {
 			console.info(
-				`The server is running succesfully on port: http://localhost:${PORT}`,
+				`The server is running succesfully on port: http://localhost:${PORT}/admin`,
 			);
 		});
 	})
