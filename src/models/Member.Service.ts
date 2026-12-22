@@ -18,8 +18,29 @@ class MemberService {
 		this.memberModel = MemberModel;
 	}
 
-	/** SPA */
+	/** BSSR API */
+	// Userlarni olish
+	public async getUsers(): Promise<Member[]> {
+		const result = await this.memberModel
+			.find({ memberType: MemberType.USER })
+			.exec();
 
+		if (!result) throw new Errors(HttpCode.NOT_FOUND, Message.NO_DATA_FOUND);
+		return result;
+	}
+
+	// Update user
+	public async updateChosenUser(input: MemberUpdateInput): Promise<Member> {
+		input._id = shapeIntoMongooseObjectId(input._id);
+		const result = await this.memberModel
+			.findByIdAndUpdate({ _id: input._id }, input, { new: true })
+			.exec();
+
+		if (!result) throw new Errors(HttpCode.NOT_MODIFIED, Message.UPDATE_FAILED);
+		return result;
+	}
+
+	/** SPA */
 	public async getStore(): Promise<Member> {
 		const result = await this.memberModel
 			.findOne({
@@ -77,79 +98,58 @@ class MemberService {
 		return await this.memberModel.findById(member._id).lean().exec();
 	}
 
-	public async getMemberDetail(member: Member): Promise<Member> {
-		const memberId = shapeIntoMongooseObjectId(member._id);
-		const result = await this.memberModel
-			.findOne({ _id: memberId, memberStatus: MemberStatus.ACTIVE })
-			.exec();
+	// public async getMemberDetail(member: Member): Promise<Member> {
+	// 	const memberId = shapeIntoMongooseObjectId(member._id);
+	// 	const result = await this.memberModel
+	// 		.findOne({ _id: memberId, memberStatus: MemberStatus.ACTIVE })
+	// 		.exec();
 
-		if (!result) throw new Errors(HttpCode.NOT_FOUND, Message.NO_DATA_FOUND);
-		return result;
-	}
+	// 	if (!result) throw new Errors(HttpCode.NOT_FOUND, Message.NO_DATA_FOUND);
+	// 	return result;
+	// }
 
-	public async updateMember(
-		member: Member,
-		input: MemberUpdateInput,
-	): Promise<Member> {
-		const memberId = shapeIntoMongooseObjectId(member._id);
-		const result = await this.memberModel
-			.findOneAndUpdate({ _id: memberId }, input, { new: true })
-			.exec();
+	// public async updateMember(
+	// 	member: Member,
+	// 	input: MemberUpdateInput,
+	// ): Promise<Member> {
+	// 	const memberId = shapeIntoMongooseObjectId(member._id);
+	// 	const result = await this.memberModel
+	// 		.findOneAndUpdate({ _id: memberId }, input, { new: true })
+	// 		.exec();
 
-		if (!result) throw new Errors(HttpCode.NOT_MODIFIED, Message.UPDATE_FAILED);
-		return result;
-	}
+	// 	if (!result) throw new Errors(HttpCode.NOT_MODIFIED, Message.UPDATE_FAILED);
+	// 	return result;
+	// }
 
-	public async getTopUsers(): Promise<Member[]> {
-		const result = await this.memberModel
-			.find({
-				memberStatus: MemberStatus.ACTIVE,
-				memberPoints: { $gte: 1 },
-			})
-			.sort({ memberPoints: 'desc' })
-			.limit(4)
-			.exec();
+	// public async getTopUsers(): Promise<Member[]> {
+	// 	const result = await this.memberModel
+	// 		.find({
+	// 			memberStatus: MemberStatus.ACTIVE,
+	// 			memberPoints: { $gte: 1 },
+	// 		})
+	// 		.sort({ memberPoints: 'desc' })
+	// 		.limit(4)
+	// 		.exec();
 
-		if (!result) throw new Errors(HttpCode.NOT_FOUND, Message.NO_DATA_FOUND);
-		return result;
-	}
+	// 	if (!result) throw new Errors(HttpCode.NOT_FOUND, Message.NO_DATA_FOUND);
+	// 	return result;
+	// }
 
-	public async addUserPoint(member: Member, point: number): Promise<Member> {
-		const memberId = shapeIntoMongooseObjectId(member._id);
-		const result = await this.memberModel
-			.findOneAndUpdate(
-				{
-					_id: memberId,
-					memberType: MemberType.USER,
-					memberStatus: MemberStatus.ACTIVE,
-				},
-				{ $inc: { memberPoints: point } },
-				{ new: true },
-			)
-			.exec();
-		if (!result) throw new Errors(HttpCode.NOT_MODIFIED, Message.UPDATE_FAILED);
-		return result;
-	}
-
-	// Userlarni olish
-	public async getUsers(): Promise<Member[]> {
-		const result = await this.memberModel
-			.find({ memberType: MemberType.USER })
-			.exec();
-
-		if (!result) throw new Errors(HttpCode.NOT_FOUND, Message.NO_DATA_FOUND);
-		return result;
-	}
-
-	// Update user
-	public async updateChosenUser(input: MemberUpdateInput): Promise<Member> {
-		input._id = shapeIntoMongooseObjectId(input._id);
-		const result = await this.memberModel
-			.findByIdAndUpdate({ _id: input._id }, input, { new: true })
-			.exec();
-
-		if (!result) throw new Errors(HttpCode.NOT_MODIFIED, Message.UPDATE_FAILED);
-		return result;
-	}
+	// public async addUserPoint(member: Member, point: number): Promise<Member> {
+	// 	const memberId = shapeIntoMongooseObjectId(member._id);
+	// 	const result = await this.memberModel
+	// 		.findOneAndUpdate(
+	// 			{
+	// 				_id: memberId,
+	// 				memberType: MemberType.USER,
+	// 				memberStatus: MemberStatus.ACTIVE,
+	// 			},
+	// 			{ $inc: { memberPoints: point } },
+	// 			{ new: true },
+	// 		)
+	// 		.exec();
+	// 	if (!result) throw new Errors(HttpCode.NOT_MODIFIED, Message.UPDATE_FAILED);
+	// 	return result;
+	// }
 }
 export default MemberService;

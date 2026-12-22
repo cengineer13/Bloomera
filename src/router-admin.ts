@@ -44,4 +44,18 @@ routerAdmin.post(
 );
 
 /** Users */
+
+//** User */
+routerAdmin.get(
+	'/users/all',
+	storeController.verifyStore,
+	storeController.getUsers,
+);
+
+routerAdmin.post(
+	'/user/edit',
+	storeController.verifyStore,
+	storeController.updateChosenUser,
+);
+
 export default routerAdmin;

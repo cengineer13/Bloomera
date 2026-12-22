@@ -4,8 +4,10 @@ import AdminService from '../models/Admin.service';
 import { AdminRequests, LoginInput, MemberInput } from '../libs/types/member';
 import Errors, { HttpCode, Message } from '../libs/errors';
 import { MemberType } from '../libs/enums/member.enum';
+import MemberService from '../models/Member.Service';
 
 const adminService = new AdminService();
+const memberService = new MemberService();
 
 const storeController: T = {};
 
@@ -133,6 +135,34 @@ storeController.verifyStore = (
 		res.send(
 			`<script> alert('${message}'); window.location.replace('/admin/login')</script>`,
 		);
+	}
+};
+
+/**USERS */
+storeController.getUsers = async (req: Request, res: Response) => {
+	try {
+		console.log('getUsers page');
+		const result = await memberService.getUsers();
+		console.log(result);
+
+		res.render('users', { users: result });
+	} catch (err) {
+		console.log('Error on getUsers:', err);
+		res.redirect('/admin/login');
+	}
+};
+
+storeController.updateChosenUser = async (req: Request, res: Response) => {
+	try {
+		console.log('updateChosenUser page');
+		const result = await memberService.updateChosenUser(req.body);
+		res.status(HttpCode.OK).json({ data: result });
+	} catch (err) {
+		console.log('Error on updateChosenUser:', err);
+		// Agar err biz hosil qilgan class ichidagi errolardan bir bolsa jsonga ogirib uni qayta jonatadi
+		if (err instanceof Errors) res.status(err.code).json(err);
+		// customized error classda mavjud bolmagan error bolsa standart errorni yuboradi
+		else res.status(Errors.standart.code).json(Errors.standart);
 	}
 };
 

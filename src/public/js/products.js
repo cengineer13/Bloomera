@@ -83,7 +83,6 @@ $(function () {
 			'image-five',
 		];
 
-		// Katakni tozalash
 		existingImagesSlots[order - 1] = null;
 		syncExistingImagesInput();
 
@@ -117,6 +116,7 @@ $(function () {
 function validateForm() {
 	const productName = $('.product-name').val();
 	const productPrice = $('.product-price').val();
+	const productSize = $('.product-size').val();
 	const productLeftCount = $('.product-left-count').val();
 	const productCollection = $('.product-collection').val();
 
@@ -124,7 +124,8 @@ function validateForm() {
 		productName === '' ||
 		productPrice === '' ||
 		productLeftCount === '' ||
-		productCollection === ''
+		productCollection === '' ||
+		productSize === '' 
 	) {
 		alert('Please insert all required details!');
 		return false;
@@ -145,7 +146,7 @@ function previewFileHandler(inputImg, order) {
 		return;
 	}
 
-	// Agar bu katakda eski rasm bo'lgan bo'lsa, yangisi bilan almashtirilgani uchun eskisini ro'yxatdan olib tashlaymiz
+	
 	existingImagesSlots[order - 1] = null;
 	syncExistingImagesInput();
 
