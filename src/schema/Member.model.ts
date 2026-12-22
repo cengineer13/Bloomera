@@ -44,7 +44,7 @@ const memberSchema = new Schema(
 			type: String,
 		},
 	},
-	{ timestamps: true }, // createdAt, updatedAt qurib beradi
+	{ timestamps: true }, // createdAt, updatedAt  mongoose avto qurib beradi
 );
 
 export default mongoose.model('Member', memberSchema);

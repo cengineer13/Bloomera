@@ -7,9 +7,9 @@ import { MemberType } from '../libs/enums/member.enum';
 
 const adminService = new AdminService();
 
-const adminController: T = {};
+const storeController: T = {};
 
-adminController.goHome = (req: Request, res: Response) => {
+storeController.goHome = (req: Request, res: Response) => {
 	try {
 		console.log('goHome');
 		res.render('home');
@@ -18,7 +18,7 @@ adminController.goHome = (req: Request, res: Response) => {
 	}
 };
 
-adminController.getSignup = (req: Request, res: Response) => {
+storeController.getSignup = (req: Request, res: Response) => {
 	try {
 		res.render('signup');
 	} catch (err) {
@@ -26,7 +26,7 @@ adminController.getSignup = (req: Request, res: Response) => {
 		res.redirect('/admin');
 	}
 };
-adminController.processSignup = async (req: AdminRequests, res: Response) => {
+storeController.processSignup = async (req: AdminRequests, res: Response) => {
 	try {
 		console.log('Process Signup');
 		// Requestdan file ni olish
@@ -58,7 +58,7 @@ adminController.processSignup = async (req: AdminRequests, res: Response) => {
 	}
 };
 
-adminController.getLogin = (req: Request, res: Response) => {
+storeController.getLogin = (req: Request, res: Response) => {
 	try {
 		console.log('getLogin');
 		res.render('login');
@@ -68,7 +68,7 @@ adminController.getLogin = (req: Request, res: Response) => {
 	}
 };
 
-adminController.processLogin = async (req: AdminRequests, res: Response) => {
+storeController.processLogin = async (req: AdminRequests, res: Response) => {
 	try {
 		console.log('Process Login');
 
@@ -90,7 +90,7 @@ adminController.processLogin = async (req: AdminRequests, res: Response) => {
 	}
 };
 
-adminController.logout = async (req: AdminRequests, res: Response) => {
+storeController.logout = async (req: AdminRequests, res: Response) => {
 	try {
 		console.log('Process Logout');
 
@@ -103,7 +103,7 @@ adminController.logout = async (req: AdminRequests, res: Response) => {
 	}
 };
 
-adminController.checkAuthSession = async (
+storeController.checkAuthSession = async (
 	req: AdminRequests,
 	res: Response,
 ) => {
@@ -120,4 +120,4 @@ adminController.checkAuthSession = async (
 	}
 };
 
-export default adminController;
+export default storeController;

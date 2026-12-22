@@ -1,27 +1,29 @@
 import { Router } from 'express';
-import adminController from './controllers/admin.controller';
+import storeController from './controllers/store.controller';
 import makeUploader from './libs/utils/uploader';
+import productController from './controllers/product.controller';
 
 const routerAdmin = Router();
 
 /** Store */
-routerAdmin.get('/', adminController.goHome);
+routerAdmin.get('/', storeController.goHome);
 routerAdmin
-	.get('/login', adminController.getLogin)
-	.post('/login', adminController.processLogin);
+	.get('/login', storeController.getLogin)
+	.post('/login', storeController.processLogin);
 
 routerAdmin
-	.get('/signup', adminController.getSignup)
+	.get('/signup', storeController.getSignup)
 	.post(
 		'/signup',
 		makeUploader('members').single('memberImage'),
-		adminController.processSignup,
+		storeController.processSignup,
 	);
 
-routerAdmin.get('/logout', adminController.logout);
+routerAdmin.get('/logout', storeController.logout);
+routerAdmin.get('/check-me', storeController.checkAuthSession);
 
-routerAdmin.get('/check-me', adminController.checkAuthSession);
 /** Products */
+routerAdmin.get('/product/all', productController.getProducts);
 
 /** Users */
 export default routerAdmin;
