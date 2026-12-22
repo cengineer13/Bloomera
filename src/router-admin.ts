@@ -39,6 +39,7 @@ routerAdmin.post(
 routerAdmin.post(
 	'/product/:id',
 	storeController.verifyStore,
+	makeUploader('products').array('productImages', 5),
 	productController.updateChosenProduct,
 );
 

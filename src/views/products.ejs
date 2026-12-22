@@ -39,6 +39,7 @@
                   <th scope="col">Product Left Count</th>
                   <th scope="col">Product Image</th>
                   <th scope="col">Status</th>
+                  <th scope="col">Edit</th>
                 </tr>
               </thead>
               <!--  LOOP PRODUCTS: START  -->
@@ -63,6 +64,23 @@
                         <option value="DELETE" <%= value.productStatus === 'DELETE' ? 'selected' : '' %>>DELETE</option>
                       </select>
                     </td>
+                    <td>
+                      <button
+                        type="button"
+                        class="btn btn-sm btn-warning edit-product-btn"
+                        data-id="<%= value._id %>"
+                        data-name="<%= value.productName %>"
+                        data-collection="<%= value.productCollection %>"
+                        data-size="<%= value.productSize %>"
+                        data-quantity="<%= value.productQuantity || '' %>"
+                        data-price="<%= value.productPrice %>"
+                        data-left="<%= value.productLeftCount %>"
+                        data-desc="<%= value.productDesc || '' %>"
+                        data-image="<%= firstImage %>"
+                      >
+                        Edit
+                      </button>
+                    </td>
                   </tr>
                 </tbody>
               <% }) %>
@@ -75,11 +93,17 @@
             </div>
           </div>
 
-          <!-- Product add form-->
-          <form onsubmit="return validateForm()" action="/admin/product/create" method="POST" class="dish-container"
-            enctype="multipart/form-data">
+          <!-- Product add / update form -->
+          <form
+            id="product-form"
+            onsubmit="return validateForm()"
+            action="/admin/product/create"
+            method="POST"
+            class="dish-container"
+            enctype="multipart/form-data"
+          >
             <div class="long-input" style="display: flex; align-items: center">
-              <span class="new-dish-txt">NEW FLOWER / GIFT DETAIL</span>
+              <span class="new-dish-txt" id="form-title">NEW FLOWER / GIFT DETAIL</span>
             </div>
             <div class="login-input-frame">
               <div class="long-input">

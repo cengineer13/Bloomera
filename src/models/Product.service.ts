@@ -41,20 +41,35 @@ class ProductService {
 		}
 	}
 
+	// public async updateChosenProduct(
+	// 	id: string,
+	// 	input: ProductUpdateInput,
+	// ): Promise<Product> {
+	// 	// Kirib kelgan user url strin formatda uni  Mongo Db object id ga o'zgartiramiz. by custom method
+	// 	id = shapeIntoMongooseObjectId(id); //param.id -> Mongoose Object id -> DB dan izlash uchun
+
+	// 	const result = await this.productModel
+	// 		.findOneAndUpdate(
+	// 			// 1-Db dagi id, 2-input - qaysi malumotni edit qilish, 3-new:true yangi malumotni qaytarish
+	// 			{ _id: id },
+	// 			input,
+	// 			{ new: true },
+	// 		)
+	// 		.exec();
+
+	// 	if (!result) throw new Errors(HttpCode.NOT_MODIFIED, Message.UPDATE_FAILED);
+
+	// 	return result;
+	// }
+
 	public async updateChosenProduct(
 		id: string,
 		input: ProductUpdateInput,
 	): Promise<Product> {
-		// Kirib kelgan user url strin formatda uni  Mongo Db object id ga o'zgartiramiz. by custom method
-		id = shapeIntoMongooseObjectId(id); //param.id -> Mongoose Object id -> DB dan izlash uchun
+		id = shapeIntoMongooseObjectId(id);
 
 		const result = await this.productModel
-			.findOneAndUpdate(
-				// 1-Db dagi id, 2-input - qaysi malumotni edit qilish, 3-new:true yangi malumotni qaytarish
-				{ _id: id },
-				input,
-				{ new: true },
-			)
+			.findOneAndUpdate({ _id: id }, input, { new: true })
 			.exec();
 
 		if (!result) throw new Errors(HttpCode.NOT_MODIFIED, Message.UPDATE_FAILED);
