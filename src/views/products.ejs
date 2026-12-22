@@ -33,7 +33,8 @@
                   <th scope="col">T/r</th>
                   <th scope="col">Product Name</th>
                   <th scope="col">Product Type</th>
-                  <th scope="col">Bouquet Size / Stems</th>
+                  <th scope="col">Product Size</th>
+                  <th scope="col">Product Quantity</th>
                   <th scope="col">Product Price</th>
                   <th scope="col">Product Left Count</th>
                   <th scope="col">Product Image</th>
@@ -47,7 +48,8 @@
                     <td><%= key + 1 %></td>
                     <td><%= value.productName %></td>
                     <td><%= value.productCollection %></td>
-                    <td><%= value.productCollection === 'ROSES' ? value.productVolume + ' stems' : value.productSize %></td>
+                    <td><%= value.productSize %></td>
+                    <td><%= value.productQuantity ? value.productQuantity + ' pcs' : '-' %></td>
                     <td><%= value.productPrice %></td>
                     <td><%= value.productLeftCount %></td>
                     <td>
@@ -101,32 +103,29 @@
                 <label>Product Type</label>
                 <select class="product-collection" name="productCollection">
                   <option value="BOUQUET" selected>Bouquet</option>
-                  <option value="ROSES">Roses</option>
-                  <option value="GIFT_BOX">Gift Box</option>
-                  <option value="POT_FLOWER">Pot Flower</option>
-                  <option value="OTHER">Other</option>
+                  <option value="SINGLE">Single</option>
+                  <option value="VIP_LUXURY">VIP & Luxury</option>
+                  <option value="BOX_FLOWER">Box Flower</option>
+                  <option value="PLANT">Plant</option>
+                  <option value="CARD">Card</option>
+                  <option value="ADD_ON">Add-on</option>
                 </select>
               </div>
 
-              <div class="half-input" id="product-collection">
-                <label>Bouquet Size</label>
+              <div class="half-input" id="product-size-box">
+                <label>Product Size</label>
                 <select class="product-size" name="productSize">
                   <option value="SMALL">Small</option>
-                  <option value="NORMAL" selected>Medium</option>
+                  <option value="NORMAL" selected>Normal</option>
                   <option value="LARGE">Large</option>
-                  <option value="SET">Gift Set</option>
+                  <option value="SET">Set</option>
+                  <option value="SINGLE">Single</option>
                 </select>
               </div>
 
-              <div class="half-input" id="product-volume" style="display: none">
-                <label>Stem Count</label>
-                <select class="product-volume" name="productVolume">
-                  <option value="11">11 stems</option>
-                  <option value="15" selected>15 stems</option>
-                  <option value="25">25 stems</option>
-                  <option value="51">51 stems</option>
-                  <option value="101">101 stems</option>
-                </select>
+              <div class="half-input" id="product-quantity-box">
+                <label>Product Quantity (Optional)</label>
+                <input type="number" min="1" placeholder="e.g. 15, 25, 51" name="productQuantity" class="product-quantity" />
               </div>
             </div>
             <div class="long-input">
@@ -162,7 +161,6 @@
                   <input type="file" id="file" name="productImages" class="image-five"
                     onchange="previewFileHandler(this, 5)" />
                 </div>
-                <input name="restaurantIid" class="restaurant-id" hidden />
               </div>
             </div>
 

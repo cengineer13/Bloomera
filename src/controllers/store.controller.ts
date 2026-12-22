@@ -1,5 +1,5 @@
 import { T } from '../libs/types/common';
-import { Router, Request, Response } from 'express';
+import { Router, Request, Response, NextFunction } from 'express';
 import AdminService from '../models/Admin.service';
 import { AdminRequests, LoginInput, MemberInput } from '../libs/types/member';
 import Errors, { HttpCode, Message } from '../libs/errors';
@@ -33,7 +33,7 @@ storeController.processSignup = async (req: AdminRequests, res: Response) => {
 		const file = req.file;
 		if (!file)
 			throw new Errors(HttpCode.BAD_REQUEST, Message.SOMETHING_WENT_WRONG);
-		//Yangi member hosil qilish
+		//Yangi store hosil qilish
 		const newMember: MemberInput = req.body;
 		newMember.memberImage = file?.path.replace(/\\/g, '/');
 		newMember.memberType = MemberType.STORE;
@@ -117,6 +117,22 @@ storeController.checkAuthSession = async (
 	} catch (err) {
 		console.log('Error on checkAuthSession:', err);
 		res.send(err);
+	}
+};
+
+storeController.verifyStore = (
+	req: AdminRequests,
+	res: Response,
+	next: NextFunction,
+) => {
+	if (req.session?.member?.memberType === MemberType.STORE) {
+		req.member = req.session.member;
+		next();
+	} else {
+		const message = Message.NOT_AUTHENTICATED;
+		res.send(
+			`<script> alert('${message}'); window.location.replace('/admin/login')</script>`,
+		);
 	}
 };
 

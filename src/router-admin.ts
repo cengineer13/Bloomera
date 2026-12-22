@@ -23,7 +23,24 @@ routerAdmin.get('/logout', storeController.logout);
 routerAdmin.get('/check-me', storeController.checkAuthSession);
 
 /** Products */
-routerAdmin.get('/product/all', productController.getProducts);
+routerAdmin.get(
+	'/product/all',
+	storeController.verifyStore,
+	productController.getAllProducts,
+);
+routerAdmin.post(
+	'/product/create',
+	storeController.verifyStore,
+	makeUploader('products').array('productImages', 5), // universal
+	// uploadProductImage.single('productImage') - maxsus holat uchun
+	productController.createNewProduct,
+);
+
+routerAdmin.post(
+	'/product/:id',
+	storeController.verifyStore,
+	productController.updateChosenProduct,
+);
 
 /** Users */
 export default routerAdmin;

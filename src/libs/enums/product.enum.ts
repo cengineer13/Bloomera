@@ -9,8 +9,8 @@ export enum ProductCollection {
 	SINGLE = 'SINGLE',
 	VIP_LUXURY = 'VIP_LUXURY',
 	BOX_FLOWER = 'BOX_FLOWER',
-	CARD = 'CARD',
 	PLANT = 'PLANT',
+	CARD = 'CARD',
 	ADD_ON = 'ADD_ON',
 }
 

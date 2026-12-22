@@ -10,50 +10,6 @@ const productService = new ProductService();
 
 const productController: T = {};
 
-/** SPA */
-productController.getProducts = async (req: Request, res: Response) => {
-	try {
-		console.log('getProducts Page');
-		const { order, page, limit, productCollection, search } = req.query;
-
-		const inquiry: ProductInquiry = {
-			order: String(order),
-			page: Number(page),
-			limit: Number(limit),
-		};
-
-		if (productCollection)
-			inquiry.productCollection = productCollection as ProductCollection;
-
-		if (search) inquiry.search = String(search).trim();
-
-		const result = await productService.getProducts(inquiry);
-
-		res.status(HttpCode.OK).json(result);
-	} catch (err) {
-		console.log('Error on getProducts', err);
-		if (err instanceof Errors) res.status(err.code).json(err);
-		else res.status(Errors.standart.code).json(Errors.standart);
-	}
-};
-
-productController.getProduct = async (req: ExtendedRequest, res: Response) => {
-	try {
-		console.log('getProduct Page');
-		const { id } = req.params;
-		const memberId = req.member?._id ?? null;
-		console.log('req.member', req.member);
-
-		const result = await productService.getProduct(memberId, id as string);
-
-		res.status(HttpCode.OK).json(result);
-	} catch (err) {
-		console.log('Error on getProduct', err);
-		if (err instanceof Errors) res.status(err.code).json(err);
-		else res.status(Errors.standart.code).json(Errors.standart);
-	}
-};
-
 /** SSR */
 productController.getAllProducts = async (req: Request, res: Response) => {
 	try {
@@ -115,6 +71,53 @@ productController.updateChosenProduct = async (req: Request, res: Response) => {
 		if (err instanceof Errors) res.status(err.code).json(err);
 		else res.status(Errors.standart.code).json(Errors.standart);
 	}
+
+	// /** SPA */
+	// productController.getProducts = async (req: Request, res: Response) => {
+	// 	try {
+	// 		console.log('getProducts Page');
+	// 		const { order, page, limit, productCollection, search } = req.query;
+
+	// 		const inquiry: ProductInquiry = {
+	// 			order: String(order),
+	// 			page: Number(page),
+	// 			limit: Number(limit),
+	// 		};
+
+	// 		if (productCollection)
+	// 			inquiry.productCollection = productCollection as ProductCollection;
+
+	// 		if (search) inquiry.search = String(search).trim();
+
+	// 		const result = await productService.getProducts(inquiry);
+
+	// 		res.status(HttpCode.OK).json(result);
+	// 	} catch (err) {
+	// 		console.log('Error on getProducts', err);
+	// 		if (err instanceof Errors) res.status(err.code).json(err);
+	// 		else res.status(Errors.standart.code).json(Errors.standart);
+	// 	}
+	// };
+
+	// productController.getProduct = async (
+	// 	req: ExtendedRequest,
+	// 	res: Response,
+	// ) => {
+	// 	try {
+	// 		console.log('getProduct Page');
+	// 		const { id } = req.params;
+	// 		const memberId = req.member?._id ?? null;
+	// 		console.log('req.member', req.member);
+
+	// 		const result = await productService.getProduct(memberId, id as string);
+
+	// 		res.status(HttpCode.OK).json(result);
+	// 	} catch (err) {
+	// 		console.log('Error on getProduct', err);
+	// 		if (err instanceof Errors) res.status(err.code).json(err);
+	// 		else res.status(Errors.standart.code).json(Errors.standart);
+	// 	}
+	// };
 };
 
 export default productController;
