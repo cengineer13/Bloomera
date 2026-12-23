@@ -31,14 +31,6 @@ routerUser.post(
 
 // routerUser.get('/member/top-users', memberController.getTopUsers);
 
-// /** Product API */
-// routerUser.get('/product/all', productController.getProducts);
-// routerUser.get(
-// 	'/product/:id',
-// 	memberController.retriveAuth,
-// 	productController.getProduct,
-// );
-
 // /** Order API */
 // routerUser.post(
 // 	'/order/create',

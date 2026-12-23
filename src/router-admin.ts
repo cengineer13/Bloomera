@@ -43,8 +43,6 @@ routerAdmin.post(
 	productController.updateChosenProduct,
 );
 
-/** Users */
-
 //** User */
 routerAdmin.get(
 	'/users/all',
@@ -56,6 +54,13 @@ routerAdmin.post(
 	'/user/edit',
 	storeController.verifyStore,
 	storeController.updateChosenUser,
+);
+
+/**Dashboard */
+routerAdmin.get(
+	'/dashboard',
+	storeController.verifyStore,
+	storeController.getDashboard,
 );
 
 export default routerAdmin;

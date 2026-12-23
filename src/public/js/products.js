@@ -1,6 +1,5 @@
 console.log('Bloomera products frontend javascript file');
 
-// Hozirgi tahrirlanayotgan mahsulotning eski rasmlari ro'yxati (5 ta katak)
 let existingImagesSlots = [null, null, null, null, null];
 
 function syncExistingImagesInput() {
@@ -18,7 +17,7 @@ function resetImageSlots() {
 }
 
 $(function () {
-	// NEW PRODUCT tugmasi
+	// NEW PRODUCT tugmasi — formani jadval ustida ochish
 	$('#process-btn').on('click', () => {
 		$('#product-form')[0].reset();
 		$('#product-form').attr('action', '/admin/product/create');
@@ -29,15 +28,16 @@ $(function () {
 
 		$('.dish-container').slideDown(400);
 		$('#process-btn').hide();
+		$('html, body').animate({ scrollTop: 0 }, 300);
 	});
 
-	// CANCEL tugmasi
+	// CANCEL tugmasi — formani yopish
 	$('#cancel-btn').on('click', () => {
 		$('.dish-container').slideUp(200);
 		$('#process-btn').show();
 	});
 
-	// EDIT tugmasi
+	// EDIT tugmasi — formani ma'lumotlar va barcha rasmlar bilan ochish
 	$('.edit-product-btn').on('click', function () {
 		const btn = $(this);
 		const id = btn.data('id');
@@ -57,11 +57,10 @@ $(function () {
 		$('.image-one').removeAttr('required');
 		resetImageSlots();
 
-		// Bazadagi rasmlarni o'z katagiga chiqarish va X tugmasini ko'rsatish
 		const images = btn.data('images') || [];
 		images.forEach((imgPath, idx) => {
 			if (idx < 5) {
-				existingImagesSlots[idx] = imgPath.replace(/^\//, ''); // uploads/products/...
+				existingImagesSlots[idx] = imgPath.replace(/^\//, '');
 				$(`#image-section-${idx + 1}`).attr('src', imgPath);
 				$(`.delete-img-btn[data-order="${idx + 1}"]`).show();
 			}
@@ -70,9 +69,10 @@ $(function () {
 
 		$('.dish-container').slideDown(400);
 		$('#process-btn').hide();
+		$('html, body').animate({ scrollTop: 0 }, 300);
 	});
 
-	// X (Delete) tugmasi bosilganda rasmni o'chirish
+	// X (Delete) tugmasi
 	$('.delete-img-btn').on('click', function () {
 		const order = Number($(this).data('order'));
 		const classes = [
@@ -87,11 +87,11 @@ $(function () {
 		syncExistingImagesInput();
 
 		$(`#image-section-${order}`).attr('src', '/img/upload.svg');
-		$(`.${classes[order - 1]}`).val(''); // tanlangan yangi fayl bo'lsa uni ham tozalaydi
+		$(`.${classes[order - 1]}`).val('');
 		$(this).hide();
 	});
 
-	// Jadvaldagi STATUS select
+	// STATUS select
 	$('.new-product-status').on('change', async function (e) {
 		const id = e.target.id;
 		const productStatus = $(`#${id}.new-product-status`).val();
@@ -116,7 +116,6 @@ $(function () {
 function validateForm() {
 	const productName = $('.product-name').val();
 	const productPrice = $('.product-price').val();
-	const productSize = $('.product-size').val();
 	const productLeftCount = $('.product-left-count').val();
 	const productCollection = $('.product-collection').val();
 
@@ -124,8 +123,7 @@ function validateForm() {
 		productName === '' ||
 		productPrice === '' ||
 		productLeftCount === '' ||
-		productCollection === '' ||
-		productSize === '' 
+		productCollection === ''
 	) {
 		alert('Please insert all required details!');
 		return false;
@@ -146,7 +144,6 @@ function previewFileHandler(inputImg, order) {
 		return;
 	}
 
-	
 	existingImagesSlots[order - 1] = null;
 	syncExistingImagesInput();
 

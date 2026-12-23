@@ -1,0 +1,217 @@
+<%- include('includes/header') %>
+
+<link rel="stylesheet" type="text/css" href="/css/dashboard.css" />
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<body>
+  <div class="products-container">
+    <div class="navigation-menu">
+      <ul class="nav justify-content-center">
+        <li class="nav-item" style="cursor: pointer">
+          <a class="nav-link" href="/admin/">Home</a>
+        </li>
+        <li class="nav-item" style="cursor: pointer">
+          <a class="nav-link" href="/admin/product/all">Menu</a>
+        </li>
+        <li class="nav-item" style="cursor: pointer">
+          <a class="nav-link" href="/admin/users/all">Users</a>
+        </li>
+        <li class="nav-item" style="cursor: pointer">
+          <a class="nav-link active" href="/admin/dashboard">Dashboard</a>
+        </li>
+        <li class="nav-item" style="cursor: pointer" onclick="return confirm('Do you want to logout?')">
+          <a class="nav-link" href="/admin/logout">Logout</a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="restaurant-menu-frame">
+      <div class="board">
+        <span class="dashboard-title">✿ BLOOMERA ANALYTICS DASHBOARD ✿</span>
+
+        <!-- KPI CARDS -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-icon">💐</div>
+            <div class="kpi-info">
+              <span class="kpi-label">Total Products</span>
+              <span class="kpi-value"><%= stats.totalProducts %></span>
+              <span class="kpi-sub">In inventory database</span>
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-icon">✨</div>
+            <div class="kpi-info">
+              <span class="kpi-label">Active In Menu</span>
+              <span class="kpi-value"><%= stats.activeProducts %></span>
+              <span class="kpi-sub">On PROCESS status</span>
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-icon">👥</div>
+            <div class="kpi-info">
+              <span class="kpi-label">Total Customers</span>
+              <span class="kpi-value"><%= stats.totalCustomers %></span>
+              <span class="kpi-sub"><%= stats.blockedCustomers %> blocked users</span>
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-icon">💰</div>
+            <div class="kpi-info">
+              <span class="kpi-label">Inventory Value</span>
+              <span class="kpi-value"><%= stats.totalInventoryValue.toLocaleString() %> UZS</span>
+              <span class="kpi-sub">Estimated stock value</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CHARTS SECTION -->
+        <div class="charts-row">
+          <div class="chart-box">
+            <h3>Products by Category</h3>
+            <div class="canvas-wrapper">
+              <canvas id="categoryChart"></canvas>
+            </div>
+          </div>
+
+          <div class="chart-box">
+            <h3>Inventory Status Distribution</h3>
+            <div class="canvas-wrapper">
+              <canvas id="statusChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- TABLES ROW -->
+        <div class="tables-row">
+          <!-- Low Stock Alert -->
+          <div class="table-box">
+            <div class="box-header">
+              <h3>⚠️ Low Stock Alert (Needs Reorder)</h3>
+            </div>
+            <table class="dashboard-table">
+              <thead>
+                <tr>
+                  <th>Image</th>
+                  <th>Product</th>
+                  <th>Left</th>
+                  <th>Price</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% if (stats.lowStockProducts.length === 0) { %>
+                  <tr><td colspan="4" style="text-align: center">All products are well stocked!</td></tr>
+                <% } else { %>
+                  <% stats.lowStockProducts.forEach(item => { %>
+                    <tr>
+                      <td>
+                        <img src="<%= item.productImages && item.productImages[0] ? (item.productImages[0].startsWith('/') ? item.productImages[0] : '/' + item.productImages[0]) : '/img/default.jpeg' %>" class="table-thumb" />
+                      </td>
+                      <td><strong><%= item.productName %></strong></td>
+                      <td><span class="badge badge-danger"><%= item.productLeftCount %> left</span></td>
+                      <td><%= item.productPrice.toLocaleString() %> UZS</td>
+                    </tr>
+                  <% }) %>
+                <% } %>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Top Customers -->
+          <div class="table-box">
+            <div class="box-header">
+              <h3>🏆 Top Customers (By Loyalty Points)</h3>
+            </div>
+            <table class="dashboard-table">
+              <thead>
+                <tr>
+                  <th>Avatar</th>
+                  <th>Customer</th>
+                  <th>Phone</th>
+                  <th>Points</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% if (stats.topCustomers.length === 0) { %>
+                  <tr><td colspan="4" style="text-align: center">No customers found.</td></tr>
+                <% } else { %>
+                  <% stats.topCustomers.forEach(customer => { %>
+                    <tr>
+                      <td>
+                        <img src="<%= customer.memberImage ? (customer.memberImage.startsWith('/') ? customer.memberImage : '/' + customer.memberImage) : '/img/default.jpeg' %>" class="table-avatar" />
+                      </td>
+                      <td><strong><%= customer.memberNick %></strong></td>
+                      <td><%= customer.memberPhone %></td>
+                      <td><span class="points-badge"><%= customer.memberPoints || 0 %> pts</span></td>
+                    </tr>
+                  <% }) %>
+                <% } %>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 1. Category Donut Chart
+    const categoryData = <%- JSON.stringify(stats.categories) %>;
+    const catLabels = categoryData.map(c => c._id);
+    const catCounts = categoryData.map(c => c.count);
+
+    new Chart(document.getElementById('categoryChart'), {
+      type: 'doughnut',
+      data: {
+        labels: catLabels,
+        datasets: [{
+          data: catCounts,
+          backgroundColor: ['#a94f65', '#e3b8c2', '#d4889a', '#5c3a43', '#f2d1d9', '#c4687d', '#7d3848'],
+          borderWidth: 1.5,
+          borderColor: '#ffffff'
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: 'right' }
+        }
+      }
+    });
+
+    // 2. Status Bar Chart
+    const statusData = <%- JSON.stringify(stats.statusDistribution) %>;
+    const statusLabels = statusData.map(s => s._id);
+    const statusCounts = statusData.map(s => s.count);
+
+    new Chart(document.getElementById('statusChart'), {
+      type: 'bar',
+      data: {
+        labels: statusLabels,
+        datasets: [{
+          label: 'Products Count',
+          data: statusCounts,
+          backgroundColor: statusLabels.map(s => s === 'PROCESS' ? '#a94f65' : (s === 'PAUSE' ? '#e3b8c2' : '#5c3a43')),
+          borderRadius: 6
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false }
+        },
+        scales: {
+          y: { beginAtZero: true, ticks: { stepSize: 1 } }
+        }
+      }
+    });
+  </script>
+</body>
+
+<%- include('includes/footer') %>

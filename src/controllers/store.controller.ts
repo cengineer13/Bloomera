@@ -5,9 +5,11 @@ import { AdminRequests, LoginInput, MemberInput } from '../libs/types/member';
 import Errors, { HttpCode, Message } from '../libs/errors';
 import { MemberType } from '../libs/enums/member.enum';
 import MemberService from '../models/Member.Service';
+import DashboardService from '../models/Dashboard.Service';
 
 const adminService = new AdminService();
 const memberService = new MemberService();
+const dashboardService = new DashboardService();
 
 const storeController: T = {};
 
@@ -163,6 +165,18 @@ storeController.updateChosenUser = async (req: Request, res: Response) => {
 		if (err instanceof Errors) res.status(err.code).json(err);
 		// customized error classda mavjud bolmagan error bolsa standart errorni yuboradi
 		else res.status(Errors.standart.code).json(Errors.standart);
+	}
+};
+
+/** DASHBOARD */
+
+storeController.getDashboard = async (req: Request, res: Response) => {
+	try {
+		const stats = await dashboardService.getStats();
+		res.render('dashboard', { stats });
+	} catch (err) {
+		console.log('Error on getDashboard:', err);
+		res.redirect('/admin');
 	}
 };
 

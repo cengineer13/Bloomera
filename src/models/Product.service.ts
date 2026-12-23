@@ -3,14 +3,15 @@ import { ProductStatus } from '../libs/enums/product.enum';
 import Errors, { HttpCode, Message } from '../libs/errors';
 import { T } from '../libs/types/common';
 import {
-	ProductInput,
 	Product,
+	ProductInput,
 	ProductUpdateInput,
 	ProductInquiry,
+	ProductSortInquiry,
+	ProductListResult,
 } from '../libs/types/product';
 import ProductModel from '../schema/Product.model';
 import { ObjectId } from 'mongoose';
-
 import ViewService from './View.service';
 import { ViewInput } from '../libs/types/view';
 import { ViewGroup } from '../libs/enums/view.enum';
@@ -25,12 +26,52 @@ class ProductService {
 	}
 
 	/** SSR */
-	public async getAllProducts(): Promise<Product[]> {
-		const result = await this.productModel.find().exec();
-		if (!result) throw new Errors(HttpCode.NOT_FOUND, Message.NO_DATA_FOUND);
 
-		return result;
+	public async getAllProducts(
+		query: ProductSortInquiry,
+	): Promise<ProductListResult> {
+		const page = Number(query.page) || 1;
+		const limit = Number(query.limit) || 6;
+
+		const match: Record<string, any> = {};
+		if (query.productCollection)
+			match.productCollection = query.productCollection;
+		if (query.productSize) match.productSize = query.productSize;
+		if (query.productStatus) match.productStatus = query.productStatus;
+
+		let sort: Record<string, 1 | -1> = { createdAt: -1 };
+		if (query.sort === 'updatedAt') {
+			sort = { updatedAt: -1 };
+		} else if (query.sort === 'oldest') {
+			sort = { createdAt: 1 };
+		}
+
+		const result = await this.productModel
+			.aggregate([
+				{ $match: match },
+				{ $sort: sort },
+				{
+					$facet: {
+						list: [{ $skip: (page - 1) * limit }, { $limit: limit }],
+						metaCounter: [{ $count: 'total' }],
+					},
+				},
+			])
+			.exec();
+
+		const products = result[0]?.list || [];
+		const totalProducts = result[0]?.metaCounter[0]?.total || 0;
+		const totalPages = Math.ceil(totalProducts / limit) || 1;
+
+		return { products, totalPages, currentPage: page };
 	}
+
+	// public async getAllProducts(): Promise<Product[]> {
+	// 	const result = await this.productModel.find().exec();
+	// 	if (!result) throw new Errors(HttpCode.NOT_FOUND, Message.NO_DATA_FOUND);
+
+	// 	return result;
+	// }
 
 	public async createNewProduct(input: ProductInput): Promise<Product> {
 		try {
@@ -40,27 +81,6 @@ class ProductService {
 			throw new Errors(HttpCode.BAD_REQUEST, Message.CREATE_FAILED);
 		}
 	}
-
-	// public async updateChosenProduct(
-	// 	id: string,
-	// 	input: ProductUpdateInput,
-	// ): Promise<Product> {
-	// 	// Kirib kelgan user url strin formatda uni  Mongo Db object id ga o'zgartiramiz. by custom method
-	// 	id = shapeIntoMongooseObjectId(id); //param.id -> Mongoose Object id -> DB dan izlash uchun
-
-	// 	const result = await this.productModel
-	// 		.findOneAndUpdate(
-	// 			// 1-Db dagi id, 2-input - qaysi malumotni edit qilish, 3-new:true yangi malumotni qaytarish
-	// 			{ _id: id },
-	// 			input,
-	// 			{ new: true },
-	// 		)
-	// 		.exec();
-
-	// 	if (!result) throw new Errors(HttpCode.NOT_MODIFIED, Message.UPDATE_FAILED);
-
-	// 	return result;
-	// }
 
 	public async updateChosenProduct(
 		id: string,

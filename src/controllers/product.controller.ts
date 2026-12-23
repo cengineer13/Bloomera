@@ -8,28 +8,59 @@ import {
 	ProductInquiry,
 	ProductUpdateInput,
 } from '../libs/types/product';
-import { ProductCollection } from '../libs/enums/product.enum';
-
 const productService = new ProductService();
 
 const productController: T = {};
 
 /** SSR */
+
+import { ProductSortInquiry, ProductListResult } from '../libs/types/product';
+import {
+	ProductCollection,
+	ProductSize,
+	ProductStatus,
+} from '../libs/enums/product.enum';
+
 productController.getAllProducts = async (req: Request, res: Response) => {
 	try {
-		console.log('getAllProducts Page');
-		const data = await productService.getAllProducts();
-		// console.log("getall dan kirib kelgan data:", data);
-		res.render('products', { products: data });
-	} catch (err) {
-		console.log('Error on getAllProducts page', err);
+		const inquiry: ProductSortInquiry = {
+			page: Number(req.query.page) || 1,
+			limit: 6,
+			productCollection: req.query.productCollection as ProductCollection,
+			productSize: req.query.productSize as ProductSize,
+			productStatus: req.query.productStatus as ProductStatus,
+			sort: req.query.sort as string,
+		};
 
-		// Agar err biz hosil qilgan class ichidagi errolardan bolsa jsonga ogirib uni qayta jonatadi
-		if (err instanceof Errors) res.status(err.code).json(err);
-		// customized error classda mavjud bolmagan error bolsa shu qator ishlaydi
-		else res.status(Errors.standart.code).json(Errors.standart);
+		const data: ProductListResult =
+			await productService.getAllProducts(inquiry);
+
+		res.render('products', {
+			products: data.products,
+			totalPages: data.totalPages,
+			currentPage: data.currentPage,
+			query: req.query,
+		});
+	} catch (err) {
+		console.log('Error on getAllProducts:', err);
+		res.redirect('/admin');
 	}
 };
+// productController.getAllProducts = async (req: Request, res: Response) => {
+// 	try {
+// 		console.log('getAllProducts Page');
+// 		const data = await productService.getAllProducts();
+// 		// console.log("getall dan kirib kelgan data:", data);
+// 		res.render('products', { products: data });
+// 	} catch (err) {
+// 		console.log('Error on getAllProducts page', err);
+
+// 		// Agar err biz hosil qilgan class ichidagi errolardan bolsa jsonga ogirib uni qayta jonatadi
+// 		if (err instanceof Errors) res.status(err.code).json(err);
+// 		// customized error classda mavjud bolmagan error bolsa shu qator ishlaydi
+// 		else res.status(Errors.standart.code).json(Errors.standart);
+// 	}
+// };
 
 productController.createNewProduct = async (
 	req: AdminRequests,

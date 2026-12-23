@@ -52,3 +52,20 @@ export interface ProductInquiry {
 	productCollection?: ProductCollection;
 	search?: string;
 }
+
+/** Filter, saralash va pagination so'rov parametrlari */
+export interface ProductSortInquiry {
+	page?: number;
+	limit?: number;
+	productCollection?: ProductCollection;
+	productSize?: ProductSize;
+	productStatus?: ProductStatus;
+	sort?: 'createdAt' | 'updatedAt' | 'oldest' | string;
+}
+
+/** getAllProducts metodidan qaytadigan javob */
+export interface ProductListResult {
+	products: Product[];
+	totalPages: number;
+	currentPage: number;
+}
