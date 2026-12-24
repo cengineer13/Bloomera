@@ -3,6 +3,7 @@ import { Router } from 'express';
 import memberController from './controllers/member.controller';
 import makeUploader from './libs/utils/uploader';
 import orderController from './controllers/order.controller';
+import productController from './controllers/product.controller';
 
 //React FrontEnd uchun
 const routerUser = Router();
@@ -15,7 +16,7 @@ routerUser.post(
 	memberController.verifyAuth,
 	memberController.logout,
 );
-routerUser.get('/member/restaurant', memberController.getRestaurant);
+routerUser.get('/member/store', memberController.getStore);
 
 routerUser.get(
 	'/member/detail',
@@ -31,6 +32,14 @@ routerUser.post(
 );
 
 routerUser.get('/member/top-users', memberController.getTopUsers);
+
+/** Product API */
+routerUser.get('/product/all', productController.getProducts);
+routerUser.get(
+	'/product/:id',
+	memberController.retriveAuth,
+	productController.getProduct,
+);
 
 /** Order API */
 routerUser.post(

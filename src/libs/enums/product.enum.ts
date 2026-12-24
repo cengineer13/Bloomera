@@ -11,7 +11,6 @@ export enum ProductCollection {
 	BOX_FLOWER = 'BOX_FLOWER',
 	PLANT = 'PLANT',
 	CARD = 'CARD',
-	ADD_ON = 'ADD_ON',
 }
 
 export enum ProductSize {
