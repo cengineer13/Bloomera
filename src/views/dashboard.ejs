@@ -36,14 +36,13 @@
             <div class="kpi-info">
               <span class="kpi-label">Total Products</span>
               <span class="kpi-value"><%= stats.totalProducts %></span>
-              <span class="kpi-sub">In inventory database</span>
             </div>
           </div>
 
           <div class="kpi-card">
             <div class="kpi-icon">✨</div>
             <div class="kpi-info">
-              <span class="kpi-label">Active In Menu</span>
+              <span class="kpi-label"> Activa Products Available in Store</span>
               <span class="kpi-value"><%= stats.activeProducts %></span>
               <span class="kpi-sub">On PROCESS status</span>
             </div>
@@ -61,9 +60,8 @@
           <div class="kpi-card">
             <div class="kpi-icon">💰</div>
             <div class="kpi-info">
-              <span class="kpi-label">Inventory Value</span>
+              <span class="kpi-label">Total Stock Price</span>
               <span class="kpi-value"><%= stats.totalInventoryValue.toLocaleString() %> UZS</span>
-              <span class="kpi-sub">Estimated stock value</span>
             </div>
           </div>
         </div>
@@ -78,7 +76,7 @@
           </div>
 
           <div class="chart-box">
-            <h3>Inventory Status Distribution</h3>
+            <h3>Products' Status Chart</h3>
             <div class="canvas-wrapper">
               <canvas id="statusChart"></canvas>
             </div>
@@ -90,7 +88,7 @@
           <!-- Low Stock Alert -->
           <div class="table-box">
             <div class="box-header">
-              <h3>⚠️ Low Stock Alert (Needs Reorder)</h3>
+              <h3>⚠️ Low quantity products</h3>
             </div>
             <table class="dashboard-table">
               <thead>
@@ -123,13 +121,13 @@
           <!-- Top Customers -->
           <div class="table-box">
             <div class="box-header">
-              <h3>🏆 Top Customers (By Loyalty Points)</h3>
+              <h3>🏆 Top Customers</h3>
             </div>
             <table class="dashboard-table">
               <thead>
                 <tr>
-                  <th>Avatar</th>
-                  <th>Customer</th>
+                  <th>Image</th>
+                  <th>Nickname</th>
                   <th>Phone</th>
                   <th>Points</th>
                 </tr>
