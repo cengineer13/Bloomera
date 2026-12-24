@@ -51,6 +51,9 @@ export interface ProductInquiry {
 	limit: number;
 	productCollection?: ProductCollection;
 	search?: string;
+	productSize?: ProductSize;
+	minPrice?: number;
+	maxPrice?: number;
 }
 
 /** Filter, saralash va pagination so'rov parametrlari */

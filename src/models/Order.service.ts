@@ -1,9 +1,11 @@
 import OrderItemModel from '../schema/OrderItem.model';
 import OrderModel from '../schema/Order.model';
+import ProductModel from '../schema/Product.model';
 import { Member } from '../libs/types/member';
 import {
 	Order,
 	OrderInquiry,
+	OrderItem,
 	OrderItemInput,
 	OrderUpdateInput,
 } from '../libs/types/order';
@@ -12,15 +14,18 @@ import Errors, { HttpCode, Message } from '../libs/errors';
 import { ObjectId } from 'mongoose';
 import { OrderStatus } from '../libs/enums/order.enum';
 import MemberService from './Member.Service';
+import { T } from '../libs/types/common';
 
 class OrderService {
 	private readonly orderModel;
 	private readonly orderItemModel;
+	private readonly productModel;
 	private readonly memberService;
 
 	constructor() {
 		this.orderModel = OrderModel;
 		this.orderItemModel = OrderItemModel;
+		this.productModel = ProductModel;
 		this.memberService = new MemberService();
 	}
 
@@ -113,20 +118,79 @@ class OrderService {
 			orderId = shapeIntoMongooseObjectId(input.orderId),
 			orderStatus = input.orderStatus;
 
+		// To'lov faqat PAUSE holatidan o'tadi, takroriy so'rov ombor va ballga ta'sir qilmaydi
+		const match: T = { memberId: memberId, _id: orderId };
+		if (orderStatus === OrderStatus.PROCESS)
+			match.orderStatus = OrderStatus.PAUSE;
+		// Yakunlash faqat PROCESS holatidan o'tadi, ball bir marta qo'shiladi
+		if (orderStatus === OrderStatus.FINISH)
+			match.orderStatus = OrderStatus.PROCESS;
+
 		const result = await this.orderModel
 			.findOneAndUpdate(
-				{ memberId: memberId, _id: orderId },
+				match,
 				{ orderStatus: orderStatus },
 				{ new: true },
 			)
 			.exec();
 		if (!result) throw new Errors(HttpCode.NOT_MODIFIED, Message.UPDATE_FAILED);
 
-		// orderStatus PAUSE => PROCESS o'tsa memberPoints ++1
+		// orderStatus PAUSE => PROCESS o'tsa mahsulotlar ombordan ayiriladi
 		if (orderStatus === OrderStatus.PROCESS) {
+			try {
+				await this.reduceStock(orderId);
+			} catch (err) {
+				// Mahsulot yetmasa buyurtma to'lanmagan holatga qaytadi
+				await this.orderModel
+					.findByIdAndUpdate(orderId, { orderStatus: OrderStatus.PAUSE })
+					.exec();
+				throw err;
+			}
+		}
+
+		// orderStatus PROCESS => FINISH o'tsa memberPoints ++1
+		if (orderStatus === OrderStatus.FINISH) {
 			await this.memberService.addUserPoint(member, 1);
 		}
 		return result;
+	}
+
+	/** Buyurtmadagi mahsulotlarni ombordan ayiradi, birortasi yetmasa hammasini qaytaradi */
+	private async reduceStock(orderId: ObjectId): Promise<void> {
+		const orderItems: OrderItem[] = await this.orderItemModel
+			.find({ orderId: orderId })
+			.exec();
+		const reduced: OrderItem[] = [];
+
+		try {
+			for (const item of orderItems) {
+				const product =
+					item.itemQuantity > 0
+						? await this.productModel
+								.findOneAndUpdate(
+									{
+										_id: item.productId,
+										productLeftCount: { $gte: item.itemQuantity },
+									},
+									{ $inc: { productLeftCount: -item.itemQuantity } },
+								)
+								.exec()
+						: null;
+				if (!product)
+					throw new Errors(HttpCode.BAD_REQUEST, Message.OUT_OF_STOCK);
+				reduced.push(item);
+			}
+		} catch (err) {
+			console.log('Error, model: reduceStock:', err);
+			for (const item of reduced) {
+				await this.productModel
+					.findByIdAndUpdate(item.productId, {
+						$inc: { productLeftCount: item.itemQuantity },
+					})
+					.exec();
+			}
+			throw err;
+		}
 	}
 }
 

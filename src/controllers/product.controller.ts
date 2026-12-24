@@ -141,6 +141,7 @@ productController.getProducts = async (req: Request, res: Response) => {
 	try {
 		console.log('getProducts Page');
 		const { order, page, limit, productCollection, search } = req.query;
+		const { productSize, minPrice, maxPrice } = req.query;
 
 		const inquiry: ProductInquiry = {
 			order: String(order),
@@ -152,6 +153,9 @@ productController.getProducts = async (req: Request, res: Response) => {
 			inquiry.productCollection = productCollection as ProductCollection;
 
 		if (search) inquiry.search = String(search).trim();
+		if (productSize) inquiry.productSize = productSize as ProductSize;
+		if (Number(minPrice) > 0) inquiry.minPrice = Number(minPrice);
+		if (Number(maxPrice) > 0) inquiry.maxPrice = Number(maxPrice);
 
 		const result = await productService.getProducts(inquiry);
 

@@ -109,10 +109,18 @@ class ProductService {
 			match.productName = { $regex: new RegExp(text, 'i') };
 		}
 
+		if (inquiry.productSize) match.productSize = inquiry.productSize;
+		if (inquiry.minPrice || inquiry.maxPrice) {
+			match.productPrice = {};
+			if (inquiry.minPrice) match.productPrice.$gte = inquiry.minPrice;
+			if (inquiry.maxPrice) match.productPrice.$lte = inquiry.maxPrice;
+		}
+
 		const sort: T =
 			inquiry.order === 'productPrice'
 				? { [inquiry.order]: 1 }
 				: { [inquiry.order]: -1 };
+		sort._id = -1; // qiymatlar teng bo'lsa ham sahifalarda takrorlanmasligi uchun
 
 		const result = await this.productModel
 			.aggregate([

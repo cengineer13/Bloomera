@@ -44,11 +44,17 @@ class MemberService {
 
 	public async signup(input: MemberInput): Promise<Member> {
 		const salt = await bcrypt.genSalt();
-		// bcrypt orqali passwordni hashlash
-		input.memberPassword = await bcrypt.hash(input.memberPassword, salt);
+		// Faqat ruxsat etilgan maydonlar: memberType, memberPoints kabilar qabul qilinmaydi
+		const newMember = {
+			memberNick: input.memberNick,
+			memberPhone: input.memberPhone,
+			// bcrypt orqali passwordni hashlash
+			memberPassword: await bcrypt.hash(input.memberPassword, salt),
+			memberType: MemberType.USER,
+		};
 
 		try {
-			const result = await this.memberModel.create(input);
+			const result = await this.memberModel.create(newMember);
 			result.memberPassword = '';
 			return result.toJSON();
 		} catch (err) {
@@ -114,8 +120,23 @@ class MemberService {
 		input: MemberUpdateInput,
 	): Promise<Member> {
 		const memberId = shapeIntoMongooseObjectId(member._id);
+
+		// Faqat ruxsat etilgan maydonlar: memberType, memberPoints, parol kabilar qabul qilinmaydi
+		const { memberNick, memberPhone, memberAddress, memberDesc, memberImage } =
+			input;
+		const allowed = {
+			memberNick,
+			memberPhone,
+			memberAddress,
+			memberDesc,
+			memberImage,
+		};
+		const update = Object.fromEntries(
+			Object.entries(allowed).filter(([, value]) => typeof value === 'string'),
+		);
+
 		const result = await this.memberModel
-			.findOneAndUpdate({ _id: memberId }, input, { new: true })
+			.findOneAndUpdate({ _id: memberId }, { $set: update }, { new: true })
 			.exec();
 
 		if (!result) throw new Errors(HttpCode.NOT_MODIFIED, Message.UPDATE_FAILED);
